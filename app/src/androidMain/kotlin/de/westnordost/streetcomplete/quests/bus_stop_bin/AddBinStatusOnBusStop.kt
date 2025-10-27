@@ -15,8 +15,9 @@ class AddBinStatusOnBusStop : OsmFilterQuestType<Boolean>(), AndroidQuest {
     override val elementFilter = """
         nodes, ways, relations with
         (
-          public_transport = platform
-          or (highway = bus_stop and public_transport != stop_position)
+          (public_transport = platform and railway != platform_edge)
+          or
+          (highway = bus_stop and public_transport != stop_position)
         )
         and physically_present != no and naptan:BusStopType != HAR
         and access !~ no|private
