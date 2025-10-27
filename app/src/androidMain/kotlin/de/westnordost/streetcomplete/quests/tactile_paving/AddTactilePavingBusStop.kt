@@ -14,7 +14,8 @@ class AddTactilePavingBusStop : OsmFilterQuestType<Boolean>(), AndroidQuest {
     override val elementFilter = """
         nodes, ways, relations with
         (
-          public_transport = platform
+          public_transport ~ platform|platform_edge
+          or railway = platform_edge
           or (highway = bus_stop and public_transport != stop_position)
         )
         and physically_present != no and naptan:BusStopType != HAR
